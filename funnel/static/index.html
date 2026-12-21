@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Воронка глэмпинга: сводка за день</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <div>
+        <h1>Воронка глэмпинга</h1>
+        <p class="muted">Импорт заявок, броней и оплат, сводка по московским суткам</p>
+      </div>
+      <label class="day">
+        <span>День (МСК)</span>
+        <input type="date" id="day">
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" aria-label="Итог за день">
+      <article class="kpi"><h2>Уникальные заявки</h2><p id="kpi-leads">0</p></article>
+      <article class="kpi"><h2>Первые предоплаты</h2><p id="kpi-prepayments">0</p></article>
+      <article class="kpi"><h2>Проданные домо-ночи</h2><p id="kpi-nights">0</p></article>
+    </section>
+
+    <section class="card">
+      <div class="card__head">
+        <h2>По каналам</h2>
+        <span class="muted" id="report-date"></span>
+      </div>
+      <table class="grid" id="report">
+        <thead><tr><th>Канал</th><th class="num">Заявки</th><th class="num">Первые предоплаты</th><th class="num">Домо-ночи</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <p class="empty" id="report-empty" hidden>За этот день событий нет.</p>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Загрузка событий</h2></div>
+      <div class="actions">
+        <button type="button" id="btn-sample">Загрузить пример</button>
+        <button type="button" id="btn-shuffle">Пример в случайном порядке</button>
+        <button type="button" id="btn-reset" class="danger">Очистить базу</button>
+      </div>
+      <p class="muted small">Пример из задания можно загружать сколько угодно раз и в любом порядке: цифры не меняются, повторы видны в результате импорта.</p>
+      <details class="paste">
+        <summary>Свои события (JSON Lines)</summary>
+        <textarea id="jsonl" rows="6" spellcheck="false" placeholder='{"type": "lead", "source": "vk", "cabinet_id": "vk-1", "lead_id": "42", "created_at": "2026-07-11T10:00:00+03:00"}'></textarea>
+        <div class="actions">
+          <label class="file"><input type="file" id="file" accept=".jsonl,.json,.txt"> Выбрать файл</label>
+          <button type="button" id="btn-import">Импортировать</button>
+        </div>
+      </details>
+      <div class="result" id="result" hidden role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="card__head">
+        <h2>Что в базе</h2>
+        <span class="muted small" id="counts"></span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="leads" aria-selected="true">Заявки</button>
+        <button type="button" role="tab" data-tab="visits">Визиты</button>
+        <button type="button" role="tab" data-tab="bookings">Брони</button>
+        <button type="button" role="tab" data-tab="payments">Оплаты</button>
+        <button type="button" role="tab" data-tab="conflicts">Расхождения</button>
+      </nav>
+      <div id="tab-body"></div>
+    </section>
+  </main>
+
+  <footer class="wrap muted small foot">
+    Данные вымышленные. Время в базе хранится в UTC, на странице показано по Москве.
+  </footer>
+</body>
+</html>
