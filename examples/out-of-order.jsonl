@@ -1,0 +1,11 @@
+{"type": "payment", "payment_id": "P2", "booking_id": "B1", "amount": "16400.00", "paid_at": "2026-07-11T18:40:00+03:00"}
+{"type": "visit", "visit_id": "V1", "started_at": "2026-07-11T10:02:00+03:00", "utm_source": "yandex", "utm_medium": "cpc", "utm_campaign": "summer"}
+{"type": "booking_cancelled", "booking_id": "B2", "cancelled_at": "2026-07-11T12:15:00+03:00"}
+{"type": "booking", "booking_id": "B2", "lead": {"source": "vk", "cabinet_id": "vk-2", "lead_id": "42"}, "houses": 1, "check_in": "2026-07-24", "check_out": "2026-07-25", "created_at": "2026-07-11T11:30:00+03:00"}
+{"type": "payment", "payment_id": "P1", "booking_id": "B1", "amount": "7000.00", "paid_at": "2026-07-11T11:20:00+03:00"}
+{"type": "payment", "payment_id": "P1", "booking_id": "B1", "amount": "7000.00", "paid_at": "2026-07-11T11:20:00+03:00"}
+{"type": "booking", "booking_id": "B1", "lead": {"source": "vk", "cabinet_id": "vk-1", "lead_id": "42"}, "houses": 1, "check_in": "2026-07-17", "check_out": "2026-07-19", "created_at": "2026-07-11T11:00:00+03:00"}
+{"type": "lead", "source": "site", "lead_id": "F1", "visit_id": "V1", "created_at": "2026-07-11T10:10:00+03:00"}
+{"type": "lead", "source": "vk", "cabinet_id": "vk-2", "lead_id": "42", "created_at": "2026-07-11T10:05:00+03:00"}
+{"type": "lead", "source": "vk", "cabinet_id": "vk-1", "lead_id": "42", "created_at": "2026-07-11T10:00:00+03:00"}
+{"type": "lead", "source": "vk", "cabinet_id": "vk-1", "lead_id": "42", "created_at": "2026-07-11T10:00:00+03:00"}

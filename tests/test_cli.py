@@ -53,7 +53,7 @@ def test_module_entry_point(tmp_path):
     run = [sys.executable, "-m", "funnel", "--db", database]
     subprocess.run(run + ["import", str(SAMPLE)], cwd=ROOT, check=True, capture_output=True)
     out = subprocess.run(run + ["report", "--date", "2026-07-11"], cwd=ROOT, check=True,
-                         capture_output=True, text=True).stdout
+                         capture_output=True, encoding="utf-8").stdout
     assert out.splitlines()[-1].split() == ["ИТОГО", "3", "1", "2"]
 
 
@@ -76,4 +76,4 @@ def test_stdin_import(tmp_path):
     run = [sys.executable, "-m", "funnel", "--db", database, "import", "-"]
     done = subprocess.run(run, cwd=ROOT, input=SAMPLE.read_bytes(), capture_output=True)
     assert done.returncode == 0
-    assert "Новых записей: 9, повторов: 2" in done.stdout.decode()
+    assert "Новых записей: 9, повторов: 2" in done.stdout.decode("utf-8")

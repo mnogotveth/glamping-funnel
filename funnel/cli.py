@@ -103,7 +103,16 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 COMMANDS = {"import": _cmd_import, "report": _cmd_report, "serve": _cmd_serve}
 
 
+def _utf8_output() -> None:
+    """Вывод в UTF-8 и при перенаправлении в файл или трубу (на Windows там cp1252)."""
+    for stream in (sys.stdout, sys.stderr):
+        encoding = (getattr(stream, "encoding", None) or "").lower().replace("-", "")
+        if encoding != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    _utf8_output()
     args = build_parser().parse_args(argv)
     try:
         return COMMANDS[args.command](args)
