@@ -276,6 +276,9 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    # Очередь входящих соединений. По умолчанию 5: при всплеске запросов
+    # Linux сбрасывает лишние соединения (Connection reset by peer).
+    request_queue_size = 128
 
     def __init__(self, address: Tuple[str, int], db_path: str, verbose: bool = False):
         super().__init__(address, Handler)
