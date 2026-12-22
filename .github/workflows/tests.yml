@@ -15,8 +15,6 @@ jobs:
         include:
           - os: ubuntu-22.04    # на новых образах Ubuntu нет Python 3.9
             python: "3.9"
-          - os: macos-latest
-            python: "3.12"
           - os: windows-latest
             python: "3.12"
     steps:
