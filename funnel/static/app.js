@@ -158,11 +158,23 @@ function showResult(data, title) {
     el("span", {}, `расхождений: ${data.conflicts}`),
     el("span", {}, `ошибок: ${data.errors_total}`),
   ];
-  const list = data.errors.length
-    ? el("ul", { class: "errors" }, ...data.errors.map((e) => el("li", {}, `строка ${e.line}: ${e.message}`)))
-    : null;
+  // Пояснения обычными словами, только для того, что случилось.
+  const notes = [];
+  if (data.inserted) notes.push(`Новые события (${data.inserted}) записаны в базу, сводка пересчитана.`);
+  if (data.duplicates) notes.push(`Повторы (${data.duplicates}): эти события уже были в базе, они пропущены и цифры не меняют.`);
+  if (data.conflicts) notes.push(`Расхождения (${data.conflicts}): событие с уже известным ID пришло с другими данными. Оставлена первая версия, разница во вкладке «Расхождения».`);
+  if (data.errors_total) notes.push(`Строки с ошибками (${data.errors_total}) пропущены, остальные загружены:`);
+  if (!notes.length) notes.push("В файле не нашлось событий.");
+  const children = [
+    el("div", { class: "result__line" }, ...parts),
+    el("ul", { class: "notes" }, ...notes.map((n) => el("li", {}, n))),
+  ];
+  if (data.errors.length) {
+    children.push(el("ul", { class: "errors" },
+      ...data.errors.map((e) => el("li", {}, `строка ${e.line}: ${e.message}`))));
+  }
   box.className = `result ${data.errors_total ? "result--bad" : "result--ok"}`;
-  box.replaceChildren(el("div", { class: "result__line" }, ...parts), list);
+  box.replaceChildren(...children);
   box.hidden = false;
 }
 
